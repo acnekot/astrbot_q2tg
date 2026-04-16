@@ -1,0 +1,10 @@
+name: astrbot_plugin_qq_tg_bridge
+display_name: QQ TG 群互通
+desc: 在 OneBot QQ 群与 Telegram 群之间双向转发消息。
+version: v0.2.0
+author: Copilot
+support_platforms:
+  - aiocqhttp
+  - telegram
+  - telethon_userbot
+astrbot_version: ">=4.20,<5"

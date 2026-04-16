@@ -1,0 +1,102 @@
+{
+  "enabled": {
+    "type": "bool",
+    "description": "是否启用 QQ/TG 群桥接。",
+    "default": true
+  },
+  "bridge_rules": {
+    "type": "string",
+    "description": "桥接规则，每行一条，使用竖线分隔四个字段。",
+    "hint": "格式：qq_platform_id|qq_group_id|telegram_platform_id|telegram_group_id\n示例：qq-main|123456789|tg-main|-1001234567890\nTelegram 话题群可写成：-1001234567890#42\n以 # 开头的行会被视为注释。",
+    "default": ""
+  },
+  "prefix_template": {
+    "type": "string",
+    "description": "转发前缀模板。",
+    "hint": "可用变量：source_platform_type, source_platform_label, source_platform_id, source_group_id, source_group_name, sender_id, sender_name",
+    "default": "╭─ {source_platform_label} · {source_group_name}\n╰─ {sender_name}\n"
+  },
+  "ignore_commands": {
+    "type": "bool",
+    "description": "是否忽略以 / 开头的命令消息。",
+    "default": true
+  },
+  "relay_images": {
+    "type": "bool",
+    "description": "是否转发图片。",
+    "default": true
+  },
+  "skip_empty_messages": {
+    "type": "bool",
+    "description": "转发内容为空时是否跳过。",
+    "default": true
+  },
+  "loop_guard_ttl_seconds": {
+    "type": "int",
+    "description": "回环保护缓存有效期（秒）。",
+    "default": 90
+  },
+  "mtproto_delete_sync_enabled": {
+    "type": "bool",
+    "description": "是否启用 Telegram MTProto 撤回同步监听。",
+    "default": false
+  },
+  "mtproto_platform_id_alias": {
+    "type": "string",
+    "description": "要复用的 Telegram 平台实例 ID。",
+    "hint": "通常填写你当前桥接规则里的 Telegram Bot 平台 ID，例如 tg-main。MTProto 删除事件会按这个平台 ID 去匹配已转发消息缓存。",
+    "default": ""
+  },
+  "mtproto_api_id": {
+    "type": "int",
+    "description": "Telegram API ID。",
+    "hint": "在 my.telegram.org 申请得到。",
+    "default": 0
+  },
+  "mtproto_api_hash": {
+    "type": "string",
+    "description": "Telegram API Hash。",
+    "hint": "在 my.telegram.org 申请得到。",
+    "default": ""
+  },
+  "mtproto_session_string": {
+    "type": "text",
+    "description": "Telethon StringSession。",
+    "hint": "使用 scripts/generate_mtproto_session.py 生成后填到这里。",
+    "default": ""
+  },
+  "mtproto_proxy_type": {
+    "type": "string",
+    "description": "MTProto 监听代理类型。",
+    "hint": "支持 socks5、socks4、http、mtproto；留空表示直连。",
+    "options": ["", "socks5", "socks4", "http", "mtproto"],
+    "labels": ["直连", "SOCKS5", "SOCKS4", "HTTP", "MTProto"],
+    "default": ""
+  },
+  "mtproto_proxy_host": {
+    "type": "string",
+    "description": "MTProto 监听代理主机。",
+    "default": ""
+  },
+  "mtproto_proxy_port": {
+    "type": "int",
+    "description": "MTProto 监听代理端口。",
+    "default": 0
+  },
+  "mtproto_proxy_username": {
+    "type": "string",
+    "description": "MTProto 监听代理用户名。",
+    "default": ""
+  },
+  "mtproto_proxy_password": {
+    "type": "string",
+    "description": "MTProto 监听代理密码。",
+    "default": ""
+  },
+  "mtproto_proxy_secret": {
+    "type": "string",
+    "description": "MTProto 代理 secret。",
+    "hint": "仅当 mtproto_proxy_type=mtproto 时需要填写。",
+    "default": ""
+  }
+}
